@@ -1,0 +1,21 @@
+services:
+  templeos:
+    build: .
+    image: templeos
+    container_name: templeos
+    ports:
+      - "6080:6080"   # noVNC web UI  -> http://localhost:6080/vnc.html?autoconnect=1
+      - "5900:5900"   # raw VNC       -> vnc://localhost:5900
+      - "6081:6081"   # PC-speaker audio stream (browser "🔊 Sound" button)
+    devices:
+      - "/dev/kvm:/dev/kvm"   # hardware acceleration; remove if host has no KVM
+    volumes:
+      - templeos-data:/data   # persistent TempleOS hard disk
+    environment:
+      MEM: "512"              # RAM in MB
+      DISK_SIZE: "2G"         # persistent disk size (first run only)
+      # BOOT: "d"             # uncomment to force-boot the CD installer
+    restart: unless-stopped
+
+volumes:
+  templeos-data:
