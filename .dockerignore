@@ -1,0 +1,6 @@
+README.md
+docker-compose.yml
+.git
+.gitignore
+*.qcow2
+*.img
