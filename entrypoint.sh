@@ -64,7 +64,9 @@ if [ "$AUDIO" = "1" ]; then
     PCSPK_FIFO="$PCSPK_FIFO" AUDIO_PORT="$AUDIO_PORT" \
         python3 /opt/audio_server.py >/tmp/audio.log 2>&1 &
     # ALSA (see /etc/asound.conf) mirrors this device into the FIFO.
-    AUDIODEV=(-audiodev alsa,id=snd,out.frequency=22050,out.channels=1,out.format=s16)
+    # buffer-length/timer-period cap how far ahead QEMU writes so the stream
+    # stays real-time-paced instead of flooding the null slave's huge buffer.
+    AUDIODEV=(-audiodev alsa,id=snd,timer-period=10000,out.frequency=22050,out.channels=1,out.format=s16,out.buffer-length=100000,out.period-length=25000)
 fi
 
 echo "[templeos] ------------------------------------------------------------"
